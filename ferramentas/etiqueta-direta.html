@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etiqueta direta</title>
+<style>
+:root{
+  --bg:#f3f6f9; --card:#ffffff; --txt:#0f1b2a; --muted:#5d6b7c; --line:#dde5ee;
+  --accent:#0e7490; --accent2:#0891b2; --accent-soft:#e0f4f8;
+  --ok:#059669; --bad:#dc2626; --warn:#d97706; --shadow:0 10px 30px -14px rgba(15,27,42,.28);
+  --label:#ffffff; --ink:#0b0b0b;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c131c; --card:#131d29; --txt:#e8eef5; --muted:#93a3b5; --line:#24344a;
+    --accent:#22b5cf; --accent2:#38c9e0; --accent-soft:#11303a;
+    --ok:#34d399; --bad:#f87171; --warn:#fbbf24; --shadow:0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--bg); color:var(--txt); font:15px/1.45 "Segoe UI", system-ui, sans-serif; }
+.app{ max-width:1080px; margin:0 auto; padding:22px 16px 40px; }
+header{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+.brand{ display:flex; align-items:center; gap:13px; }
+.logo{ width:46px; height:46px; border-radius:14px; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(145deg,var(--accent),var(--accent2)); box-shadow:0 8px 20px -8px rgba(8,145,178,.6); }
+.logo svg{ width:25px; height:25px; }
+h1{ margin:0; font-size:1.35rem; letter-spacing:-.01em; }
+.brand p{ margin:1px 0 0; color:var(--muted); font-size:.86rem; }
+.conn{ display:flex; align-items:center; gap:9px; padding:8px 14px; border-radius:999px; background:var(--card);
+  border:1px solid var(--line); font-size:.84rem; color:var(--muted); max-width:100%; }
+.conn i{ width:9px; height:9px; border-radius:50%; background:var(--muted); flex-shrink:0; }
+.conn.ok i{ background:var(--ok); box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent); }
+.conn.bad i{ background:var(--bad); }
+.conn.warn i{ background:var(--warn); }
+.conn.wait i{ background:var(--warn); animation:pisca 1s infinite; }
+@keyframes pisca{ 50%{ opacity:.25; } }
+
+.grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:18px; align-items:start; }
+@media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:var(--shadow); }
+label, .lbl{ display:flex; justify-content:space-between; align-items:baseline; font-size:.74rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin:0 0 7px; }
+label small{ text-transform:none; letter-spacing:0; font-weight:500; }
+textarea, input, select{ width:100%; font:inherit; color:var(--txt); background:var(--bg); border:1.5px solid var(--line);
+  border-radius:12px; padding:10px 12px; outline:none; transition:border-color .15s, box-shadow .15s; }
+textarea:focus, input:focus, select:focus{ border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+#texto{ font-size:1.5rem; font-weight:800; letter-spacing:.01em; resize:vertical; min-height:96px; text-transform:none; }
+.row{ display:grid; grid-template-columns:auto 1fr; gap:16px; margin-top:16px; align-items:end; }
+.stepper{ display:flex; align-items:stretch; border:1.5px solid var(--line); border-radius:12px; overflow:hidden; background:var(--bg); }
+.stepper button{ width:40px; border:0; background:transparent; color:var(--txt); font-size:1.2rem; cursor:pointer; }
+.stepper button:hover{ background:var(--accent-soft); color:var(--accent); }
+.stepper input{ width:64px; border:0; border-radius:0; text-align:center; font-weight:700; padding:9px 0; background:transparent; }
+.stepper input:focus{ box-shadow:none; }
+.range{ display:flex; align-items:center; gap:10px; }
+.range input{ padding:0; border:0; background:transparent; accent-color:var(--accent); }
+.range span{ min-width:62px; text-align:right; font-weight:700; font-size:.85rem; color:var(--accent); }
+
+details{ margin-top:16px; border:1px solid var(--line); border-radius:14px; padding:0 14px; background:color-mix(in srgb,var(--bg) 55%,transparent); }
+summary{ cursor:pointer; padding:12px 0; font-weight:600; font-size:.9rem; list-style:none; display:flex; align-items:center; gap:8px; }
+summary::-webkit-details-marker{ display:none; }
+summary::before{ content:'›'; display:inline-block; font-size:1.2rem; line-height:1; color:var(--accent); transition:transform .15s; }
+details[open] summary::before{ transform:rotate(90deg); }
+details .inner{ padding:2px 0 14px; display:grid; gap:12px; }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.three{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.hint{ font-size:.8rem; color:var(--muted); margin:0; }
+.check{ display:flex; align-items:center; justify-content:flex-start; gap:9px; font-size:.88rem; text-transform:none; letter-spacing:0; font-weight:600; color:var(--txt); margin:0; cursor:pointer; }
+.check input{ width:18px; height:18px; accent-color:var(--accent); }
+
+.actions{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+button.primary, button.ghost{ font:inherit; font-weight:700; border-radius:14px; padding:13px 18px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:9px; transition:transform .1s, filter .15s, background .15s; }
+button.primary{ flex:1 1 200px; border:0; color:#fff; font-size:1.02rem; background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 10px 22px -10px rgba(8,145,178,.75); }
+button.primary:hover{ filter:brightness(1.07); }
+button.primary:active, button.ghost:active{ transform:scale(.97); }
+button.primary:disabled{ opacity:.6; cursor:progress; }
+button.ghost{ flex:1 1 170px; background:transparent; color:var(--txt); border:1.5px solid var(--line); }
+button.ghost:hover{ border-color:var(--accent); color:var(--accent); }
+button svg{ width:19px; height:19px; }
+.kbd{ font-size:.75rem; opacity:.8; font-weight:500; }
+
+.hist{ margin-top:16px; display:flex; flex-wrap:wrap; gap:7px; }
+.hist:empty{ display:none; }
+.chip{ border:1px solid var(--line); background:var(--bg); color:var(--txt); border-radius:999px; padding:6px 12px; font:inherit;
+  font-size:.82rem; font-weight:600; cursor:pointer; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chip:hover{ border-color:var(--accent); color:var(--accent); }
+.chip b{ color:var(--muted); font-weight:600; margin-left:4px; }
+
+.preview .stage{ border-radius:16px; padding:26px 18px; display:grid; place-items:center; min-height:250px;
+  background:repeating-linear-gradient(45deg, color-mix(in srgb,var(--line) 60%,transparent) 0 10px, transparent 10px 20px); }
+#cv{ display:block; max-width:100%; border-radius:6px; box-shadow:0 14px 30px -12px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.06); }
+.dims{ display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:.82rem; color:var(--muted); gap:10px; flex-wrap:wrap; }
+.dims b{ color:var(--txt); }
+.badge{ font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent); }
+pre{ margin:0; white-space:pre-wrap; word-break:break-all; font:12px/1.5 Consolas, "Cascadia Mono", monospace; background:var(--bg);
+  border:1px solid var(--line); border-radius:10px; padding:10px 12px; max-height:240px; overflow:auto; }
+
+#toast{ position:fixed; left:50%; bottom:22px; transform:translate(-50%,30px); opacity:0; pointer-events:none;
+  background:var(--card); color:var(--txt); border:1px solid var(--line); border-left:4px solid var(--accent);
+  border-radius:14px; padding:13px 18px; box-shadow:var(--shadow); font-weight:600; max-width:min(560px, calc(100vw - 32px));
+  transition:opacity .25s, transform .25s; z-index:10; }
+#toast.show{ opacity:1; transform:translate(-50%,0); }
+#toast.ok{ border-left-color:var(--ok); } #toast.err{ border-left-color:var(--bad); }
+</style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span>
+      <div><h1>Etiqueta direta</h1><p>Imprime na Zebra sem passar pelo spooler do Windows</p></div>
+    </div>
+    <div id="conn" class="conn wait"><i></i><span>Verificando a impressora…</span></div>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <label for="texto">Texto da etiqueta <small>Enter = nova linha</small></label>
+      <textarea id="texto" rows="3" spellcheck="false" placeholder="GLICHE 4"></textarea>
+
+      <div class="row">
+        <div>
+          <span class="lbl">Cópias</span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Menos uma">−</button>
+            <input id="qtd" type="number" min="1" max="999" value="1" aria-label="Cópias">
+            <button type="button" data-step="1" aria-label="Mais uma">+</button>
+          </div>
+        </div>
+        <div>
+          <span class="lbl">Tamanho da letra</span>
+          <div class="range"><input id="escala" type="range" min="25" max="100" step="5" value="100" aria-label="Tamanho da letra"><span id="escalaTxt">Máximo</span></div>
+        </div>
+      </div>
+
+      <details id="seqBox">
+        <summary>Numeração em sequência</summary>
+        <div class="inner">
+          <label class="check"><input id="seqOn" type="checkbox"> Imprimir uma etiqueta para cada número</label>
+          <div class="two">
+            <div><label for="seqDe">De</label><input id="seqDe" type="number" min="0" value="1"></div>
+            <div><label for="seqAte">Até</label><input id="seqAte" type="number" min="0" value="10"></div>
+          </div>
+          <p class="hint">Use <b>#</b> no texto onde vai o número (ex.: <b>GLICHE #</b>). Sem #, o número vai no fim. As cópias valem para cada número.</p>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button id="imprimir" class="primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+          Imprimir <span class="kbd">Ctrl+Enter</span>
+        </button>
+        <button id="copiarPs" class="ghost" type="button" title="Se a impressão direta não funcionar: cole o comando no PowerShell (vai pela porta 9100)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg>
+          Copiar comando PowerShell
+        </button>
+      </div>
+      <div id="hist" class="hist" aria-label="Últimas etiquetas"></div>
+    </div>
+
+    <div class="card preview">
+      <div class="stage"><canvas id="cv" aria-label="Prévia da etiqueta"></canvas></div>
+      <div class="dims">
+        <span>Etiqueta <b id="dimTxt">—</b> · <span id="ipTxt">—</span></span>
+        <span id="totalTxt" class="badge">1 etiqueta</span>
+      </div>
+
+      <details id="cfgBox">
+        <summary>Impressora e tamanho da etiqueta</summary>
+        <div class="inner">
+          <div>
+            <label for="ip">IP da impressora</label>
+            <input id="ip" list="ips" placeholder="192.168.19.94" autocomplete="off" spellcheck="false">
+            <datalist id="ips">
+              <option value="192.168.19.94">ETIQUETA · ZD230</option>
+              <option value="192.168.19.93">ZD230</option>
+              <option value="192.168.19.91">ZT421</option>
+            </datalist>
+          </div>
+          <div class="three">
+            <div><label for="lw">Largura (mm)</label><input id="lw" type="number" min="10" max="168" step="1" value="80"></div>
+            <div><label for="lh">Altura (mm)</label><input id="lh" type="number" min="5" max="400" step="1" value="50"></div>
+            <div><label for="dpi">Resolução</label>
+              <select id="dpi"><option value="203">203 dpi</option><option value="300">300 dpi</option></select></div>
+          </div>
+          <label class="check"><input id="girar" type="checkbox"> Girar 180° (se sair de cabeça para baixo)</label>
+          <p class="hint">Use o tamanho da etiqueta que está na impressora (o mesmo do ZebraDesigner). ZD230 = 203 dpi. Fica salvo neste navegador.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Ver ZPL</summary>
+        <div class="inner"><pre id="zpl"></pre></div>
+      </details>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   Etiqueta direta — manda ZPL direto para a Zebra:
+   1) navegador: POST http://IP/pstprnt (servidor web da impressora);
+   2) reserva: comando PowerShell que manda pela porta 9100.
+   Nenhum dos dois passa pelo spooler do Windows.
+------------------------------------------------------------------ */
+
+// Largura de cada caractere da fonte 0 da Zebra (CG Triumvirate Bold Condensed),
+// em fração da altura da fonte — medida renderizando ZPL de verdade.
+const LARG = {"A":0.552,"B":0.542,"C":0.527,"D":0.58,"E":0.489,"F":0.489,"G":0.581,"H":0.597,"I":0.265,"J":0.437,"K":0.547,"L":0.474,"M":0.744,"N":0.597,"O":0.564,"P":0.546,"Q":0.568,"R":0.582,"S":0.527,"T":0.495,"U":0.597,"V":0.533,"W":0.81,"X":0.553,"Y":0.552,"Z":0.492,"0":0.473,"1":0.463,"2":0.475,"3":0.476,"4":0.476,"5":0.474,"6":0.475,"7":0.475,"8":0.474,"9":0.474,"a":0.455,"b":0.488,"c":0.435,"d":0.489,"e":0.472,"f":0.274,"g":0.488,"h":0.487,"i":0.246,"j":0.251,"k":0.437,"l":0.246,"m":0.744,"n":0.487,"o":0.472,"p":0.488,"q":0.489,"r":0.326,"s":0.419,"t":0.274,"u":0.487,"v":0.441,"w":0.662,"x":0.442,"y":0.441,"z":0.384,"-":0.872,".":0.279,"/":0.295,":":0.279,"(":0.289,")":0.289,"#":0.48,"+":0.872,"&":0.605," ":0.295};
+const CAPS = 0.775;          // tinta das maiúsculas: do topo até 77,5% da altura da fonte
+const semAcento = (c) => c.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const largChar = (c) => LARG[c] ?? LARG[semAcento(c)] ?? 0.62;   // desconhecido: conservador
+const largLinha = (s) => [...s].reduce((a, c) => a + largChar(c), 0);
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('etqdireta.' + k); return v === null ? d : JSON.parse(v); } catch (_) { return d; } },
+  set(k, v) { try { localStorage.setItem('etqdireta.' + k, JSON.stringify(v)); } catch (_) {} }
+};
+
+function cfg() {
+  return {
+    ip: $('ip').value.trim(),
+    w: Math.min(168, Math.max(10, +$('lw').value || 80)),
+    h: Math.min(400, Math.max(5, +$('lh').value || 50)),
+    dpi: +$('dpi').value === 300 ? 300 : 203,
+    girar: $('girar').checked,
+    escala: +$('escala').value || 100,
+  };
+}
+const qtd = () => Math.min(999, Math.max(1, Math.round(+$('qtd').value || 1)));
+const ipValido = (ip) => /^(\d{1,3}\.){3}\d{1,3}(:\d{1,5})?$/.test(ip) && ip.split(':')[0].split('.').every(n => +n <= 255);
+
+/* Textos a imprimir (um por número quando a sequência está ligada) */
+function textos() {
+  const base = $('texto').value.replace(/\s+$/, '');
+  if (!$('seqOn').checked) return [base];
+  let de = Math.round(+$('seqDe').value), ate = Math.round(+$('seqAte').value);
+  if (!Number.isFinite(de) || !Number.isFinite(ate)) return [base];
+  const passo = ate >= de ? 1 : -1, out = [];
+  for (let n = de; passo > 0 ? n <= ate : n >= ate; n += passo) {
+    out.push(base.includes('#') ? base.split('#').join(String(n)) : (base + ' ' + n));
+    if (out.length >= 500) break;            // trava de segurança
+  }
+  return out;
+}
+
+/* Layout: maior letra que cabe (largura E altura), centralizada */
+function layout(c, texto) {
+  const dpmm = c.dpi === 300 ? 11.811 : 8;
+  const W = Math.round(c.w * dpmm), H = Math.round(c.h * dpmm);
+  const linhas = texto.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 6);
+  const margem = Math.round(Math.min(W, H) * 0.06);
+  const util = W - 2 * margem;
+  if (!linhas.length) return { W, H, linhas, h: 0, margem, util };
+  const n = linhas.length, gap = 0.16;
+  const ultima = linhas[n - 1];
+  const fundo = /[gjpqy]/.test(ultima) ? 0.95 : (/[QÇç,;]/.test(ultima) ? 0.84 : CAPS);
+  const hLarg = (util * 0.96) / Math.max(...linhas.map(largLinha));
+  const hAlt = (H - 2 * margem) / ((n - 1) * (1 + gap) + fundo);
+  const h = Math.max(10, Math.floor(Math.min(hLarg, hAlt) * c.escala / 100));
+  const s = Math.round(h * gap);
+  const tinta = (n - 1) * (h + s) + fundo * h;
+  const y = Math.max(0, Math.round((H - tinta) / 2));
+  return { W, H, linhas, h, s, y, margem, util };
+}
+
+const esc = (t) => t.replace(/[_^~\\]/g, ch => '_' + ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
+function zplDe(c, texto, copias) {
+  const L = layout(c, texto);
+  if (!L.h) return '';
+  return [
+    '^XA', '^CI28', c.girar ? '^POI' : '^PON', `^PW${L.W}`, `^LL${L.H}`, '^LH0,0',
+    `^FO${L.margem},${L.y}^FB${L.util},${L.linhas.length},${L.s},C,0^A0N,${L.h},${L.h}^FH_^FD${L.linhas.map(esc).join('\\&')}^FS`,
+    `^PQ${copias},0,1,Y`, '^XZ'
+  ].join('\n') + '\n';
+}
+function montar() {
+  const c = cfg(), lista = textos().filter(t => t.trim());
+  const zpl = lista.map(t => zplDe(c, t, qtd())).join('');
+  return { c, lista, zpl, total: lista.length * qtd() };
+}
+
+/* ---------------- Prévia ---------------- */
+const FONTE = '"Bahnschrift SemiBold Condensed","Bahnschrift Condensed",Bahnschrift,"Arial Narrow","Roboto Condensed",Arial,sans-serif';
+let capRatio = null;
+function desenhar() {
+  const c = cfg();
+  const lista = textos();
+  const L = layout(c, lista[0] || '');
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  const maxW = Math.max(160, cv.parentElement.clientWidth - 36), maxH = 300;
+  const k = Math.min(maxW / L.W, maxH / L.H);
+  const dpr = window.devicePixelRatio || 1;
+  cv.style.width = Math.round(L.W * k) + 'px'; cv.style.height = Math.round(L.H * k) + 'px';
+  cv.width = Math.round(L.W * k * dpr); cv.height = Math.round(L.H * k * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, L.W * k, L.H * k);
+  if (L.h) {
+    if (capRatio === null) { ctx.font = `700 100px ${FONTE}`; capRatio = (ctx.measureText('H').actualBoundingBoxAscent || 70) / 100; }
+    const px = (CAPS * L.h * k) / capRatio;
+    ctx.font = `700 ${px}px ${FONTE}`; ctx.fillStyle = '#0b0b0b'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    L.linhas.forEach((ln, i) => {
+      const alvo = largLinha(ln) * L.h * k, med = ctx.measureText(ln).width || 1;
+      const xc = (L.margem + L.util / 2) * k, yb = (L.y + i * (L.h + L.s) + CAPS * L.h) * k;
+      ctx.save(); ctx.translate(xc, yb); ctx.scale(alvo / med, 1); ctx.fillText(ln, -med / 2, 0); ctx.restore();
+    });
+  }
+  $('dimTxt').textContent = `${c.w} × ${c.h} mm` + (c.girar ? ' · girada 180°' : '');
+  $('ipTxt').textContent = c.ip || 'sem IP';
+  const total = lista.filter(t => t.trim()).length * qtd();
+  $('totalTxt').textContent = total === 1 ? '1 etiqueta' : `${total} etiquetas`;
+  $('zpl').textContent = montar().zpl || '(digite um texto)';
+  $('escalaTxt').textContent = c.escala >= 100 ? 'Máximo' : c.escala + '%';
+}
+
+/* ---------------- Envio ---------------- */
+function fetchT(url, opts, ms) {
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms);
+  return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(t));
+}
+let toastT;
+function toast(msg, tipo = '') {
+  const el = $('toast'); el.textContent = msg; el.className = 'show ' + tipo;
+  clearTimeout(toastT); toastT = setTimeout(() => el.className = '', 4200);
+}
+function setConn(tipo, msg) { const el = $('conn'); el.className = 'conn ' + tipo; el.querySelector('span').textContent = msg; }
+
+let checkSeq = 0;
+async function checarImpressora() {
+  const ip = $('ip').value.trim(), seq = ++checkSeq;
+  if (!ipValido(ip)) { setConn('bad', 'Informe o IP da impressora'); return; }
+  if (location.protocol === 'https:') { setConn('warn', 'Salve este arquivo no PC e abra por ele para imprimir direto'); return; }
+  setConn('wait', `Verificando ${ip}…`);
+  try {
+    await fetchT(`http://${ip}/`, { mode: 'no-cors', cache: 'no-store' }, 3500);
+    if (seq === checkSeq) setConn('ok', `${ip} pronta para impressão direta`);
+  } catch (_) {
+    if (seq === checkSeq) setConn('bad', `${ip} não respondeu na página web — use o comando PowerShell`);
+  }
+}
+
+async function imprimir() {
+  const job = montar();
+  if (!job.zpl) { toast('Digite o texto da etiqueta.', 'err'); $('texto').focus(); return; }
+  if (!ipValido(job.c.ip)) { toast('Informe o IP da impressora.', 'err'); $('cfgBox').open = true; $('ip').focus(); return; }
+  if (job.total > 20 && !confirm(`Imprimir ${job.total} etiquetas em ${job.c.ip}?`)) return;
+  const btn = $('imprimir'); btn.disabled = true;
+  try {
+    // no-cors: o navegador entrega o ZPL mas não deixa ler a resposta da impressora
+    await fetchT(`http://${job.c.ip}/pstprnt`, { method: 'POST', mode: 'no-cors', body: job.zpl }, 10000);
+    toast(`Enviado para ${job.c.ip} · ${job.total === 1 ? '1 etiqueta' : job.total + ' etiquetas'}`, 'ok');
+    lembrar();
+  } catch (_) {
+    toast(`Não consegui enviar para ${job.c.ip}. Use "Copiar comando PowerShell".`, 'err');
+  } finally { btn.disabled = false; }
+}
+
+function comandoPS(ip, zpl) {
+  const bytes = new TextEncoder().encode(zpl);
+  let bin = ''; for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+  const host = ip.split(':')[0], porta = 9100;
+  return `$c=New-Object Net.Sockets.TcpClient;$c.Connect('${host}',${porta});$s=$c.GetStream();` +
+         `$b=[Convert]::FromBase64String('${btoa(bin)}');$s.Write($b,0,$b.Length);Start-Sleep -Milliseconds 500;$c.Close()`;
+}
+async function copiar(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch (_) {}
+  const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+  ta.remove(); return ok;
+}
+async function copiarPs() {
+  const job = montar();
+  if (!job.zpl) { toast('Digite o texto da etiqueta.', 'err'); return; }
+  if (!ipValido(job.c.ip)) { toast('Informe o IP da impressora.', 'err'); $('cfgBox').open = true; $('ip').focus(); return; }
+  const cmd = comandoPS(job.c.ip, job.zpl);
+  if (await copiar(cmd)) { toast('Comando copiado — cole no PowerShell e aperte Enter.', 'ok'); lembrar(); }
+  else { $('zpl').textContent = cmd; document.querySelector('#zpl').closest('details').open = true; toast('Não deu para copiar: o comando está em "Ver ZPL".', 'err'); }
+}
+
+/* ---------------- Histórico + preferências ---------------- */
+function lembrar() {
+  const t = $('texto').value.trim(); if (!t) return;
+  const h = store.get('hist', []).filter(x => x.t !== t);
+  h.unshift({ t, q: qtd() }); store.set('hist', h.slice(0, 10)); mostrarHist();
+}
+function mostrarHist() {
+  const box = $('hist'); box.innerHTML = '';
+  store.get('hist', []).forEach(x => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.title = x.t;
+    b.textContent = x.t.split('\n')[0];
+    if (x.q > 1) { const s = document.createElement('b'); s.textContent = '×' + x.q; b.appendChild(s); }
+    b.onclick = () => { $('texto').value = x.t; $('qtd').value = x.q; salvarCfg(); desenhar(); $('texto').focus(); };
+    box.appendChild(b);
+  });
+}
+function salvarCfg() {
+  store.set('cfg', { ip: $('ip').value.trim(), w: $('lw').value, h: $('lh').value, dpi: $('dpi').value, girar: $('girar').checked });
+  store.set('texto', $('texto').value);
+}
+
+/* ---------------- Início ---------------- */
+(function init() {
+  const s = store.get('cfg', null);
+  if (s) { $('ip').value = s.ip || ''; $('lw').value = s.w || 80; $('lh').value = s.h || 50; $('dpi').value = s.dpi || 203; $('girar').checked = !!s.girar; }
+  else { $('ip').value = '192.168.19.94'; $('cfgBox').open = true; }    // 1º uso: abre p/ conferir o tamanho
+  $('texto').value = store.get('texto', 'GLICHE 4');
+
+  ['texto','qtd','escala','seqOn','seqDe','seqAte','lw','lh','dpi','girar'].forEach(id =>
+    $(id).addEventListener('input', () => { salvarCfg(); desenhar(); }));
+  let ipT; $('ip').addEventListener('input', () => { salvarCfg(); desenhar(); clearTimeout(ipT); ipT = setTimeout(checarImpressora, 600); });
+  document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    $('qtd').value = Math.min(999, Math.max(1, qtd() + +b.dataset.step)); salvarCfg(); desenhar();
+  }));
+  $('imprimir').addEventListener('click', imprimir);
+  $('copiarPs').addEventListener('click', copiarPs);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); imprimir(); } });
+  window.addEventListener('resize', desenhar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { capRatio = null; desenhar(); });
+
+  mostrarHist(); desenhar(); checarImpressora();
+})();
+</script>
+</body>
+</html>
